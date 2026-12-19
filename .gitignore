@@ -1,0 +1,232 @@
+
+# ==================================================
+# PYTHON
+# ==================================================
+
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Extensiones compiladas
+*.so
+*.pyd
+*.dll
+
+# Distribución y empaquetado
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Instalación editable
+*.egg-link
+.installed.cfg
+
+# ==================================================
+# ENTORNOS VIRTUALES Y DEPENDENCIAS
+# ==================================================
+
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+.python-version.local
+
+# ==================================================
+# UV
+# ==================================================
+
+# No ignorar uv.lock: debe versionarse
+# uv.lock
+
+# Caché de uv
+.uv-cache/
+
+# ==================================================
+# PYTEST Y TESTING
+# ==================================================
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage.json
+nosetests.xml
+junit.xml
+test-results/
+.tox/
+.nox/
+.hypothesis/
+
+# ==================================================
+# TYPE CHECKING Y LINTING
+# ==================================================
+
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+.ruff_cache/
+.pyright/
+
+# ==================================================
+# NOTEBOOKS
+# ==================================================
+
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ==================================================
+# IDE Y EDITORES
+# ==================================================
+
+# Visual Studio Code
+.vscode/
+
+# PyCharm / IntelliJ
+.idea/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+
+# ==================================================
+# SISTEMA OPERATIVO
+# ==================================================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+
+# ==================================================
+# LOGS Y ARCHIVOS TEMPORALES
+# ==================================================
+
+*.log
+logs/
+log/
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+*.orig
+*.rej
+
+# ==================================================
+# VARIABLES DE ENTORNO Y SECRETOS
+# ==================================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+credentials.json
+
+# ==================================================
+# BASES DE DATOS LOCALES
+# ==================================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ==================================================
+# DOCUMENTACIÓN GENERADA
+# ==================================================
+
+docs/_build/
+site/
+.sphinx-build/
+_build/
+
+# ==================================================
+# FRAMEWORKS Y APLICACIONES WEB
+# ==================================================
+
+instance/
+.webassets-cache/
+.static/
+media/
+
+# Django
+local_settings.py
+
+# Flask
+flask_session/
+
+# ==================================================
+# PROCESOS Y EJECUCIÓN
+# ==================================================
+
+*.pid
+*.seed
+*.pid.lock
+
+# ==================================================
+# COMPILACIÓN Y GENERACIÓN DE CÓDIGO
+# ==================================================
+
+*.manifest
+*.spec
+*.out
+*.class
+*.jar
+
+# ==================================================
+# DATOS Y ARCHIVOS GENERADOS
+# ==================================================
+
+# Datos temporales
+.cache/
+.cache_*/
+*.cache
+
+# Resultados generados
+output/
+outputs/
+generated/
+
+# ==================================================
+# ARCHIVOS DE CONFIGURACIÓN LOCALES
+# ==================================================
+
+.envrc.local
+.local/
+local/
