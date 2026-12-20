@@ -1,17 +1,32 @@
 [project]
 name = "warner-express"
 version = "0.1.0"
-description = "Add your description here"
+description = "App que da rutas optimizadas para tu visita en el parque Warner"
 readme = "README.md"
 authors = [
-    { name = "Nazfur", email = "acorestudiante@gmail.com" }
+    { name = "Nazfur", email = "acorestudiante@gmail.com" },
+    {name = "mauricioestevez7", email = "pontucorreocrack@gmail.com"}
 ]
 requires-python = ">=3.14"
 dependencies = []
 
 [project.scripts]
-warner-express = "warner_express:main"
+warner-express = "warner_express.main:main"
+
+
+[tool.uv.build-backend]
+module-root = "app/src"
+namespace = true
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-sugar>=1.1.1",
+    "ruff>=0.17.8",
+]
+
