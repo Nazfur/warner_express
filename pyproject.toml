@@ -5,7 +5,7 @@ description = "App que da rutas optimizadas para tu visita en el parque Warner"
 readme = "README.md"
 authors = [
     { name = "Nazfur", email = "acorestudiante@gmail.com" },
-    {name = "mauricioestevez7", email = "pontucorreocrack@gmail.com"}
+    {name = "mauricioestevez7", email = "mauricioestevez095@gmail.com"}
 ]
 requires-python = ">=3.14"
 dependencies = []
