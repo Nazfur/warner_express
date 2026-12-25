@@ -11,3 +11,15 @@ def test_gen_basicos():
     assert gen("dato") == 0
     assert not (gen("dato", influencia = 0) > gen("dato2", influencia = 1))
 
+@pytest.mark.unitarias
+def test_cromosoma_basicos():
+    assert cromosoma(gen("pata"), gen("brazo"), gen("polla")).identificador == 0
+    assert cromosoma(gen("pata"), gen("brazo"), gen("polla")).identificador == 1
+
+@pytest.mark.unitarias
+def test_cromosoma_suma_gen():
+    assert (cromosoma(gen("pata"), gen("polla")) + gen("brazo")).cadena_de_genes == cromosoma(gen("pata"), gen("brazo"), gen("polla")).cadena_de_genes
+
+@pytest.mark.unitarias
+def test_cromosoma_resta_gen():
+    assert (cromosoma(gen("pata"), gen("pito"), gen("pata")) - gen("pata")).cadena_de_genes == cromosoma(gen("pito"), gen("pata")).cadena_de_genes

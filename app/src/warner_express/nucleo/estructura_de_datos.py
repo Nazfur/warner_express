@@ -77,6 +77,7 @@ class ruta:
     def __sub__(self, restador):
         if isinstance(restador, punto):
             indice = self.ruta.index(restador)
+            if indice == -1: return NotImplemented
             return ruta(*self.ruta[:indice], *self.ruta[indice + 1:])
         elif isinstance(restador, ruta):
             resultado_de_ruta_final = self
