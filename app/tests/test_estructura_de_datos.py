@@ -70,4 +70,8 @@ def test_sumar_ruta_ruta():
 def test_restar_ruta_ruta():
     assert ruta(pin, pin2, pin3, pin2, pin, pin) - ruta(pin, pin3, pin) == ruta(pin2, pin2, pin)
 
+@pytest.mark.unitarias
+def test_eliminar_rango():
+    assert ruta(pin, pin2, pin3, pin2, pin, pin) - (1, 3) == ruta(pin, pin, pin)
+
 

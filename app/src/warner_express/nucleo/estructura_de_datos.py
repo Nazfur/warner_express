@@ -60,6 +60,9 @@ class ruta:
             representacion += f"{punto.coordenadas}" if representacion == "" else f", {punto.coordenadas}"
         return f"ruta({representacion})"
 
+    def __len__(self):
+        return len(self.ruta)
+
     def __eq__(self, valor_comparado):
         if isinstance(valor_comparado, str):
             return f"{self}" == valor_comparado
@@ -84,8 +87,10 @@ class ruta:
             for punto_de_restador in restador.ruta:
                 resultado_de_ruta_final -= punto_de_restador
             return resultado_de_ruta_final
+        elif isinstance(restador, tuple):
+            inicio, fin = restador
+            return ruta(*(self.ruta[:inicio] + self.ruta[fin + 1:]))
 
 
 
-    def __len__(self):
-        return len(self.ruta)
+

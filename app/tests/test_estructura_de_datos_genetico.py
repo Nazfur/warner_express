@@ -23,3 +23,12 @@ def test_cromosoma_suma_gen():
 @pytest.mark.unitarias
 def test_cromosoma_resta_gen():
     assert (cromosoma(gen("pata"), gen("pito"), gen("pata")) - gen("pata")).cadena_de_genes == cromosoma(gen("pito"), gen("pata")).cadena_de_genes
+
+a = gen("carne", influencia=0.7)
+b = gen("marisco", influencia=0.9)
+c = gen("planta", influencia=0.5)
+d = gen("petroleo", influencia=0.5)
+
+@pytest.mark.unitarias
+def test_cruce_cromosoma():
+    assert cromosoma(a, d) * cromosoma(b, c) == cromosoma(b, d)

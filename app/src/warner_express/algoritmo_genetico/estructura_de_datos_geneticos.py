@@ -38,7 +38,7 @@ class cromosoma:
         )
 
     def __eq__(self, valor_comparando):
-        return self.cadena_de_genes == valor_comparando.cadena_de_genes if isinstance(sumando, gen) else NotImplemented
+        return self.cadena_de_genes == valor_comparando.cadena_de_genes if isinstance(valor_comparando, cromosoma) else NotImplemented
 
     def __add__(self, sumando):
         if isinstance(sumando, gen):
@@ -52,6 +52,17 @@ class cromosoma:
             if indice == -1: return NotImplemented
             return cromosoma(*self.cadena_de_genes[:indice], *self.cadena_de_genes[indice + 1:])
         return NotImplemented
+
+    def __len__(self):
+        return len(self.cadena_de_genes)
+
+    def __mul__(self, otro_cromosoma):
+        if not isinstance(otro_cromosoma, cromosoma):
+            return NotImplemented
+        if len(self) != len(otro_cromosoma):
+            raise ValueError("No se puede cruzar dos cromosoma con longitud diferente")
+
+        return cromosoma(*( gen_self if gen_self.influencia >= gen_cromosoma.influencia else gen_cromosoma for gen_self, gen_cromosoma in zip(self.cadena_de_genes, otro_cromosoma.cadena_de_genes) ) )
 
 
 
