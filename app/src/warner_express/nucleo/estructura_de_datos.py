@@ -1,0 +1,91 @@
+class vector:
+    def __init__(self, x: float, y: float):
+        self.x = float(x)
+        self.y = float(y)
+
+    def __repr__(self):
+        return f"vector(x={self.x}, y={self.y})"
+
+    def __add__(self, otro_vector):
+        return vector(
+            self.x + otro_vector.x,
+            self.y + otro_vector.y
+        )
+
+    def __sub__(self, otro_vector):
+        return vector(
+            self.x - otro_vector.x,
+            self.y - otro_vector.y
+        )
+
+    def __mul__(self, scalar: float):
+        return vector(
+            self.x * scalar,
+            self.y * scalar
+        )
+
+    def __abs__(self):
+        return (self.x**2 + self.y**2)**0.5
+
+    def __eq__(self, otro_vector):
+        if isinstance(otro_vector, str):
+            return f"vector(x={float(self.x)}, y={float(self.y)})" == otro_vector
+        elif not isinstance(otro_vector, vector):
+            return NotImplemented
+        return float(self.x) == float(otro_vector.x) and float(self.y) == float(otro_vector.y)
+
+class punto:
+    def __init__(self, coordenadas, estructura, duracion):
+        self.coordenadas = coordenadas if isinstance(coordenadas, vector) else vector(0, 0)
+        self.estructura = estructura if isinstance(estructura, str) else ""
+        self.duracion = duracion if isinstance(duracion, int) else 0
+
+    def __repr__(self):
+        return f"punto(coordenadas={self.coordenadas}, estructura={self.estructura}, duracion={self.duracion} minutos)"
+
+    def __eq__(self, valor_comparado):
+        if isinstance(valor_comparado, str):
+            return f"punto(coordenadas={self.coordenadas}, estructura={self.estructura}, duracion={self.duracion} minutos)" == valor_comparado
+        elif isinstance(valor_comparado, punto):
+            return self.coordenadas == valor_comparado.coordenadas and self.estructura == valor_comparado.estructura and self.duracion == valor_comparado.duracion
+        return NotImplemented
+
+class ruta:
+    def __init__(self, *ruta, **clave_valor):
+        self.ruta = ruta
+
+    def __repr__(self):
+        representacion = ""
+        for punto in self.ruta:
+            representacion += f"{punto.coordenadas}" if representacion == "" else f", {punto.coordenadas}"
+        return f"ruta({representacion})"
+
+    def __eq__(self, valor_comparado):
+        if isinstance(valor_comparado, str):
+            return f"{self}" == valor_comparado
+        elif isinstance(valor_comparado, ruta):
+            return self.ruta == valor_comparado.ruta
+
+        return NotImplemented
+
+    def __add__(self, sumando):
+        if isinstance(sumando, punto):
+            return ruta(*self.ruta, sumando)
+        elif isinstance(sumando, ruta):
+            return ruta(*self.ruta, *sumando.ruta)
+
+    def __sub__(self, restador):
+        if isinstance(restador, punto):
+            indice = self.ruta.index(restador)
+            if indice == -1: return NotImplemented
+            return ruta(*self.ruta[:indice], *self.ruta[indice + 1:])
+        elif isinstance(restador, ruta):
+            resultado_de_ruta_final = self
+            for punto_de_restador in restador.ruta:
+                resultado_de_ruta_final -= punto_de_restador
+            return resultado_de_ruta_final
+
+
+
+    def __len__(self):
+        return len(self.ruta)
