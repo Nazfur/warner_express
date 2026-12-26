@@ -1,0 +1,89 @@
+import numpy as np
+
+class gen:
+    def __init__(self, dato=None, **clave_valor):
+        self.dato = dato
+        self.influencia = clave_valor.get("influencia", 0)
+        self.ID = clave_valor.get("ID", None)
+
+        if self.ID == None: raise ValueError("No se ha implementado el ID para gen")
+
+    def __repr__(self):
+        return f"gen(dato={self.dato}, influencia={self.influencia})"
+
+
+    def __gt__(self, valor_comparando):
+        return self.influencia > valor_comparando.influencia if isinstance(valor_comparando, gen) else self.influencia > valor_comparando
+
+    def __lt__(self, valor_comparando):
+        return self.influencia < valor_comparando.influencia if isinstance(valor_comparando, gen) else self.influencia < valor_comparando
+
+    def __ge__(self, valor_comparando):
+        return self.influencia >= valor_comparando.influencia if isinstance(valor_comparando, gen) else self.influencia >= valor_comparando
+
+    def __le__(self, valor_comparando):
+        return self.influencia <= valor_comparando.influencia if isinstance(valor_comparando, gen) else self.influencia <= valor_comparando
+
+    def __eq__(self, valor_comparando):
+        return self.influencia == valor_comparando.influencia if isinstance(valor_comparando, gen) else self.influencia == valor_comparando
+
+
+class cromosoma:
+    tabla_de_referencia = np.array([])
+
+    def __init__(self, *genes):
+        self.cadena_de_genes = np.array([*genes])
+
+    def __repr__(self):
+        return f"cromosoma({', '.join(map(str, self.cadena_de_genes))})"
+
+    def __eq__(self, valor_comparando):
+        return np.array_equal(self.cadena_de_genes, valor_comparando.cadena_de_genes)
+
+    def __add__(self, sumando):
+        if isinstance(sumando, gen):
+            return  cromosoma(*np.append(self.cadena_de_genes, sumando.ID))
+        elif isinstance(sumando, tuple):
+            return cromosoma(*np.append(self.cadena_de_genes, sumando))
+        return cromosoma(*np.concatenate(self.cadena_de_genes, sumando))
+
+    def __sub__(self, restando):
+
+        nueva_cadena = self.cadena_de_genes.copy()
+
+        if isinstance(restando, gen):
+
+            id_gen = getattr(restando, "ID", getattr(restando, "id", None))
+
+            if id_gen is None:
+                raise ValueError("El gen no tiene un ID asignado.")
+
+            posiciones = np.flatnonzero(nueva_cadena == id_gen)
+
+            if posiciones.size == 0:
+                raise ValueError(
+                    f"No existe el gen con ID {id_gen} en el cromosoma."
+                )
+
+            nueva_cadena = np.delete(nueva_cadena, posiciones[0])
+
+        elif isinstance(restando, tuple):
+
+            for valor in restando:
+
+                posiciones = np.flatnonzero(nueva_cadena == valor)
+
+                if posiciones.size == 0:
+                    raise ValueError(
+                        f"No existe el valor {valor} en el cromosoma."
+                    )
+
+                nueva_cadena = np.delete(
+                    nueva_cadena,
+                    posiciones[0]
+                )
+
+        else:
+            nueva_cadena = np.delete(nueva_cadena, restando)
+
+        return cromosoma(*nueva_cadena)
