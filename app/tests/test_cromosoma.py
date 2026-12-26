@@ -12,7 +12,7 @@ c = gen("planta", influencia=0.5, ID=2)
 d = gen("petroleo", influencia=0.5, ID=3)
 
 tabla = np.array([a, b, c, d])
-
+cromosoma.tabla_de_referencia = tabla
 
 @pytest.mark.unitarias
 def test_gen_basicos():
@@ -38,7 +38,49 @@ def test_cromosoma_resta_gen():
     assert cromosoma(0, 0, 1) - a - b == cromosoma(0)
 
 
+@pytest.mark.unitarias
+@pytest.mark.parametrize(
+    "macho, hembra, esperado",
+    [
+        # Cromosomas iguales
+        ((1, 1, 0), (1, 1, 0), (1, 1, 0)),
 
-"""@pytest.mark.unitarias
-def test_cruce_cromosoma():
-    assert cromosoma(a, d) * cromosoma(b, c) == cromosoma(b, d)"""
+        # El macho gana todos los genes
+        ((1, 1, 1), (2, 2, 2), (1, 1, 1)),
+
+        # La hembra gana todos los genes
+        ((2, 2, 2), (1, 1, 1), (1, 1, 1)),
+
+        # Genes alternos
+        ((1, 2, 1, 2), (2, 1, 2, 1), (1, 1, 1, 1)),
+
+        # Longitud impar
+        ((1, 2, 1), (2, 1, 2), (1, 1, 1)),
+
+        # Longitud par
+        ((1, 2, 1, 2), (2, 1, 2, 1), (1, 1, 1, 1)),
+
+        # Macho más largo
+        ((1, 1, 0, 0), (2, 3), (1, 1, 0, 0)),
+
+        # Hembra más larga
+        ((2, 3), (1, 1, 0, 0), (1, 1, 0, 0)),
+
+        # Cromosomas de longitud 1
+        ((1,), (2,), (1,)),
+
+        # Cromosoma vacío
+        ((1, 2), (), (1, 2)),
+
+        # Ambos vacíos
+        ((), (), ()),
+
+        # Empate: gana el macho
+        ((2, 3), (3, 2), (2, 3)),
+    ],
+)
+def test_cruce_cromosoma(macho, hembra, esperado):
+    resultado = cromosoma(*macho) * cromosoma(*hembra)
+
+    assert resultado == cromosoma(*esperado)
+

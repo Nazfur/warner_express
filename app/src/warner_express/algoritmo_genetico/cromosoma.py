@@ -40,6 +40,9 @@ class cromosoma:
     def __eq__(self, valor_comparando):
         return np.array_equal(self.cadena_de_genes, valor_comparando.cadena_de_genes)
 
+    def __len__(self):
+        return len(self.cadena_de_genes)
+
     def __add__(self, sumando):
         if isinstance(sumando, gen):
             return  cromosoma(*np.append(self.cadena_de_genes, sumando.ID))
@@ -87,3 +90,41 @@ class cromosoma:
             nueva_cadena = np.delete(nueva_cadena, restando)
 
         return cromosoma(*nueva_cadena)
+
+    def __mul__(self, cromosoma_cruce):
+        if not isinstance(cromosoma_cruce, cromosoma): raise ValueError("Cruzando con otro objeto que no es cromosoma")
+
+        macho = self.cadena_de_genes
+        hembra = cromosoma_cruce.cadena_de_genes
+        tabla = self.tabla_de_referencia
+
+        if len(macho) >= len(hembra):
+            larga, corta = macho, hembra
+        else:
+            larga, corta = hembra, macho
+
+        cadena_hija = [0] * len(corta)
+
+        for indice in range(len(corta) // 2):
+
+            segundo_indice = len(corta) - (indice + 1)
+
+            cadena_hija[indice] = macho[indice] if tabla[macho[indice]] >= tabla[hembra[indice]] else hembra[indice]
+            cadena_hija[segundo_indice] = macho[segundo_indice] if tabla[macho[segundo_indice]] >= tabla[hembra[segundo_indice]] else hembra[segundo_indice]
+
+        if len(corta) % 2:
+            indice = len(corta) // 2
+            cadena_hija[indice] = macho[indice] if tabla[macho[indice]] >= tabla[hembra[indice]] else hembra[indice]
+
+        print("Macho:", macho)
+        print("Hembra:", hembra)
+        print("Larga:", larga)
+        print("Corta:", corta)
+
+        print("Hija antes de añadir sobrantes:", cadena_hija)
+
+        if len(corta) != len(larga):
+            cadena_hija.extend(larga[len(corta):])
+
+
+        return cromosoma(*cadena_hija)
