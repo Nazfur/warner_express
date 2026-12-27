@@ -30,6 +30,7 @@ class gen:
 
 class cromosoma:
     tabla_de_referencia = np.array([])
+    longitud_de_tabla = len(tabla_de_referencia)
 
     def __init__(self, *genes):
         self.cadena_de_genes = np.array([*genes])
@@ -115,13 +116,6 @@ class cromosoma:
         if len(corta) % 2:
             indice = len(corta) // 2
             cadena_hija[indice] = macho[indice] if tabla[macho[indice]] >= tabla[hembra[indice]] else hembra[indice]
-
-        print("Macho:", macho)
-        print("Hembra:", hembra)
-        print("Larga:", larga)
-        print("Corta:", corta)
-
-        print("Hija antes de añadir sobrantes:", cadena_hija)
 
         if len(corta) != len(larga):
             cadena_hija.extend(larga[len(corta):])
