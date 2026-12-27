@@ -128,3 +128,5 @@ class cromosoma:
 
 
         return cromosoma(*cadena_hija)
+
+
