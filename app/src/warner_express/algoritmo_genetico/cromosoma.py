@@ -32,8 +32,9 @@ class cromosoma:
     tabla_de_referencia = np.array([])
     longitud_de_tabla = len(tabla_de_referencia)
 
-    def __init__(self, *genes):
+    def __init__(self, *genes, **clave_valor):
         self.cadena_de_genes = np.array([*genes])
+        self.longitud = clave_valor.get("longitud", len(genes))
 
     def __repr__(self):
         return f"cromosoma({', '.join(map(str, self.cadena_de_genes))})"
@@ -123,4 +124,6 @@ class cromosoma:
 
         return cromosoma(*cadena_hija)
 
-
+    def ID(self):
+        self.longitud
+        longitud_de_tabla
