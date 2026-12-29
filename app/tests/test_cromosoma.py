@@ -84,3 +84,52 @@ def test_cruce_cromosoma(macho, hembra, esperado):
 
     assert resultado == cromosoma(*esperado)
 
+@pytest.mark.unitarias
+def test_ID_devuelve_bitarray():
+    c = cromosoma(1, 2, 3, longitud=3)
+
+    assert isinstance(c.ID, bitarray)
+
+@pytest.mark.unitarias
+def test_ID_tiene_longitud_correcta():
+    c = cromosoma(1, 2, 3, longitud=3)
+
+    esperado = len(c) + 1 + c.longitud * c.longitud_de_tabla
+
+    assert len(c.ID) == esperado
+
+@pytest.mark.unitarias
+def test_ID_reconstruye_cromosoma():
+
+    original = cromosoma(1, 2, longitud=4)
+
+    reconstruido = cromosoma.desde_ID(original.ID)
+
+    assert reconstruido == original
+    assert reconstruido.longitud == original.longitud
+    assert reconstruido.ID == original.ID
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,4 +1,5 @@
 import numpy as np
+from bitarray import bitarray
 
 class gen:
     def __init__(self, dato=None, **clave_valor):
@@ -30,7 +31,29 @@ class gen:
 
 class cromosoma:
     tabla_de_referencia = np.array([])
-    longitud_de_tabla = len(tabla_de_referencia)
+
+    @property
+    def longitud_de_tabla(self):
+        return max(1, (len(self.tabla_de_referencia) - 1).bit_length())
+
+
+    @property
+    def ID(self):
+        bits = self.longitud_de_tabla
+        ID = bitarray('1' * len(self) + '0')
+
+        for gen_id in self.cadena_de_genes:
+            ID += bitarray(format(int(gen_id), f'0{bits}b'))
+
+        if len(self) < self.longitud:
+            ID += bitarray('0' * (bits * (self.longitud - len(self))))
+
+        return ID
+
+    @property
+    def ID_texto(self):
+        return self.ID.to01()
+
 
     def __init__(self, *genes, **clave_valor):
         self.cadena_de_genes = np.array([*genes])
@@ -124,6 +147,33 @@ class cromosoma:
 
         return cromosoma(*cadena_hija)
 
-    def ID(self):
-        self.longitud
-        longitud_de_tabla
+    @classmethod
+    def desde_ID(cls, ID):
+
+        bits = max(1, (len(cls.tabla_de_referencia) - 1).bit_length())
+
+        cantidad_genes = 0
+
+        while cantidad_genes < len(ID) and ID[cantidad_genes]:
+            cantidad_genes += 1
+
+        if cantidad_genes == len(ID):
+            raise ValueError("ID inválido: falta el separador.")
+
+        datos = ID[cantidad_genes + 1:]
+
+        if len(datos) % bits != 0:
+            raise ValueError("ID inválido: longitud binaria incorrecta.")
+
+        longitud = len(datos) // bits
+
+        if cantidad_genes > longitud:
+            raise ValueError("ID inválido: número de genes incorrecto.")
+
+        genes = [
+            int(datos[i:i + bits].to01(), 2)
+            for i in range(0, cantidad_genes * bits, bits)
+        ]
+
+        return cls(*genes, longitud=longitud)
+
