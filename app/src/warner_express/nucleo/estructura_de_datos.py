@@ -95,45 +95,102 @@ class ruta: #Obsoleto
 
 
 class punto_grafo:
-    def __init__(self, ID, coordenadas):
-        self.ID = ID
+    def __init__(self, coordenadas):
         self.coordenadas = coordenadas
-        self.puntos_conectados = set()
+        self.puntos_conectados = []
+
+    def __repr__(self):
+        return f"punto: {self.coordenadas}"
 
     def __le__(self, punto):
         if isinstance(punto, punto_grafo):
-            if punto.ID not in self.puntos_conectados:
-                return self.ID in punto.puntos_conectados
-            return True
+            return punto in self.puntos_conectados
         return NotImplemented
 
     def __add__(self, sumando):
         if isinstance(sumando, punto_grafo):
-            self.puntos_conectados.add(sumando.ID)
-            return self
-        return NotImplemented
+            if self <= sumando: return None
+            self.puntos_conectados.append(sumando)
+            sumando.puntos_conectados.append(self)
 
     def __sub__(self, restando):
         if isinstance(restando, punto_grafo):
-            self.puntos_conectados.discard(restando.ID)
-            return self
-        return NotImplemented
+            if not (self <= sumando): return None
+            self.puntos_conectados.remove(restando)
+            restando.puntos_conectados.remove(self)
+
+
+
+    def camino_corto(inicio, final, mapa):
+        distancia_minima = abs(inicio.coordenadas) - abs(final.coordenadas)
+        ruta_corta = [inicio]
+
+        def punto_mas_corto(punto_a, punto_b):
+            distancia_del_punto_a = abs(abs(punto_a.coordenadas) - abs(final.coordenadas))
+            distancia_del_punto_b = abs(abs(punto_b.coordenadas) - abs(final.coordenadas))
+
+            if distancia_del_punto_a > distancia_del_punto_b:
+                return punto_b
+
+            return punto_a
+
+        def recorrer_punto(punto):
+
+            recorrido = punto.puntos_conectados[:]
+            extra = False
+
+            if len(recorrido) == 1: return punto.puntos_conectados[0]
+            if len(recorrido) == 0: return None
+
+            if len(recorrido) % 2: extra = recorrido.pop()
+
+            while len(recorrido) != 1:
+                primera_mitad = recorrido[:len(recorrido) // 2]
+                segunda_mitad = recorrido[len(recorrido) // 2:]
+
+                recorrido = list(map(punto_mas_corto, primera_mitad, segunda_mitad))
+
+            if extra: recorrido[0] = punto_mas_corto(recorrido[0], extra)
+
+            return recorrido[0]
+
+        while not (ruta_corta[-1] <= final):
+            ruta_corta.append(recorrer_punto(ruta_corta[-1]))
+
+        return ruta_corta + [final]
+
 
 if __name__ == "__main__":
-    mapa = []
-    a = punto_grafo(0, vector(0, 0))
-    b = punto_grafo(1, vector(0, 10))
-    c = punto_grafo(2, vector(10, 10))
 
-    a + b
-    a + b
-    a + c
+        # Crear puntos
+    a = punto_grafo(vector(0, 0))
+    b = punto_grafo(vector(2, 2))
+    c = punto_grafo(vector(2, -2))
+    d = punto_grafo(vector(4, 3))
+    e = punto_grafo(vector(4, 0))
+    f = punto_grafo(vector(6, 2))
+    g = punto_grafo(vector(8, 0))
 
-    c + b
+    # Lista de puntos del mapa
+    mapa = [a, b, c, d, e, f, g]
 
-    print(a <= b)
-    print(b <= a)
-    print(c <= c)
-    print(c <= a)
+    # Crear conexiones bidireccionales
+    conexiones = [
+        (a, b),
+        (a, c),
+        (b, d),
+        (b, e),
+        (c, e),
+        (d, f),
+        (d, e),
+        (e, f),
+        (f, g)
+    ]
 
-    mapa = [a, b, c]
+    for origen, destino in conexiones:
+        origen + destino
+
+    ruta = punto_grafo.camino_corto(a, g, mapa)
+
+    assert ruta == [a, b, d, f, g]
+

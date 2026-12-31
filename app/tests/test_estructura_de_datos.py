@@ -3,7 +3,7 @@ import sys
 
 sys.path.append("app/src/warner_express")
 
-from nucleo.estructura_de_datos import vector, punto, ruta
+from nucleo.estructura_de_datos import *
 
 @pytest.mark.unitarias
 def test_crear_vector():
@@ -74,4 +74,36 @@ def test_restar_ruta_ruta():
 def test_eliminar_rango():
     assert ruta(pin, pin2, pin3, pin2, pin, pin) - (1, 3) == ruta(pin, pin, pin)
 
+@pytest.mark.unitarias
+def test_camino_corto_grafo():
 
+    a = punto_grafo(vector(0, 0))
+    b = punto_grafo(vector(2, 2))
+    c = punto_grafo(vector(2, -2))
+    d = punto_grafo(vector(4, 3))
+    e = punto_grafo(vector(4, 0))
+    f = punto_grafo(vector(6, 2))
+    g = punto_grafo(vector(8, 0))
+
+    # Lista de puntos del mapa
+    mapa = [a, b, c, d, e, f, g]
+
+    # Crear conexiones bidireccionales
+    conexiones = [
+        (a, b),
+        (a, c),
+        (b, d),
+        (b, e),
+        (c, e),
+        (d, f),
+        (d, e),
+        (e, f),
+        (f, g)
+    ]
+
+    for origen, destino in conexiones:
+        origen + destino
+
+    ruta = punto_grafo.camino_corto(a, g, mapa)
+
+    assert ruta == [a, b, d, f, g]
